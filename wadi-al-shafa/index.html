@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wadi Al Shafa | Concept demo by Clever Build Studio</title>
+<meta name="description" content="Concept demo website for Wadi Al Shafa for Carpentry &amp; Flooring Contracting Est. Not the official website.">
+<style>
+:root{
+  --cream:#faf6ef;
+  --paper:#ffffff;
+  --sand:#f0e6d6;
+  --ink:#22201c;
+  --muted:#5a544a;
+  --green:#1f4a33;
+  --green-dark:#163524;
+  --green-soft:#e3eee5;
+  --wood:#8a5a2b;
+  --wood-dark:#6b4420;
+  --wood-light:#c99a63;
+  --line:#dccfbb;
+  --error:#a3231a;
+  --radius:14px;
+  --header-h:60px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 14px);scroll-padding-bottom:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.55;color:var(--ink);background:var(--cream);
+  padding-bottom:calc(68px + env(safe-area-inset-bottom,0px));
+}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5em;color:var(--green-dark)}
+h1{font-size:2rem}
+h2{font-size:1.6rem}
+h3{font-size:1.1rem}
+p{margin:0 0 1em}
+a{color:var(--green);overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c9730a;outline-offset:2px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+section{padding:44px 0;scroll-margin-top:calc(var(--header-h) + 14px)}
+.lead{color:var(--muted);max-width:60ch}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--ink);padding:10px 14px;z-index:100}
+.skip:focus{left:8px;top:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* concept bar */
+.concept-bar{background:#2b1d10;color:#fdeecb;text-align:center;font-size:.82rem;font-weight:600;padding:7px 12px;letter-spacing:.01em}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.97);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--header-h)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green-dark);font-family:Georgia,serif;font-weight:700;font-size:1.15rem;white-space:nowrap}
+.brand svg{flex:none}
+.nav{display:none;gap:22px}
+.nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem}
+.nav a:hover{color:var(--green);text-decoration:underline}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;border:2px solid var(--green);background:var(--green);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--green-dark);border-color:var(--green-dark)}
+.btn.ghost{background:transparent;color:var(--green-dark)}
+.btn.ghost:hover{background:var(--green-soft)}
+.btn.small{min-height:40px;padding:8px 16px;font-size:.92rem}
+
+/* hero */
+.hero{padding:34px 0 40px;background:linear-gradient(180deg,#f3ead9 0%,var(--cream) 100%)}
+.hero .wrap{display:grid;gap:26px}
+.eyebrow{font-size:.85rem;font-weight:700;color:var(--wood-dark);letter-spacing:.02em;margin-bottom:.7em}
+.hero p.sub{color:var(--muted);font-size:1.05rem;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.hero-art{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#e8f0e2}
+.hero-art svg{display:block;width:100%;height:auto}
+
+/* services */
+.grid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.card .ico{width:44px;height:44px;border-radius:10px;background:var(--green-soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+
+/* gallery */
+.gallery{background:var(--sand)}
+.ph{aspect-ratio:4/3;border-radius:10px;border:2px dashed var(--wood-light);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--wood-dark);font-size:.9rem;font-weight:600;
+  background:repeating-linear-gradient(90deg,#f6ecdb 0 26px,#efe1ca 26px 28px)}
+.gallery .card h3{margin-bottom:.7em}
+
+/* quote */
+.quote-grid{display:grid;gap:22px;margin-top:22px}
+form.quote{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+legend,.label{display:block;font-weight:700;margin-bottom:8px;padding:0;color:var(--ink)}
+.opt{font-weight:400;color:var(--muted);font-size:.9rem}
+.req{color:var(--error)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--cream);font-size:.95rem;font-weight:600;color:var(--ink)}
+.chip input:checked + span{background:var(--green);border-color:var(--green);color:#fff}
+.chip input:checked + span::before{content:"\2713";font-weight:700}
+.chip input:focus-visible + span{outline:3px solid #c9730a;outline-offset:2px}
+.field{margin-bottom:18px}
+.field input,.field textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #b9ab94;border-radius:10px;padding:11px 12px;min-height:48px}
+.field textarea{min-height:92px;resize:vertical}
+.field input[aria-invalid="true"]{border-color:var(--error)}
+.hint{font-size:.88rem;color:var(--muted);margin:6px 0 0}
+.err{color:var(--error);font-weight:700;font-size:.92rem;margin:6px 0 0}
+.two{display:grid;gap:0}
+.actions{display:grid;gap:10px;margin-top:6px}
+.status{margin:12px 0 0;font-weight:700;color:var(--green-dark)}
+.status.bad{color:var(--error)}
+.note{font-size:.9rem;color:var(--muted);margin:14px 0 0}
+.preview{background:#fffdf8;border:1px solid var(--line);border-radius:var(--radius);padding:18px;align-self:start}
+.preview h3{margin-bottom:.6em}
+.preview dl{margin:0 0 12px;font-size:.92rem}
+.preview dt{font-weight:700;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.preview dd{margin:0 0 8px;overflow-wrap:anywhere}
+.preview pre{margin:0;padding:14px;background:var(--cream);border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.88rem;line-height:1.5}
+
+/* contact */
+.contact{background:var(--green-dark);color:#f3efe6}
+.contact h2,.contact h3{color:#fff}
+.contact a{color:#ffe2a8}
+.contact-grid{display:grid;gap:16px;margin-top:22px}
+.panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:18px}
+.hours{width:100%;border-collapse:collapse}
+.hours th,.hours td{text-align:left;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2);font-weight:400;vertical-align:top}
+.hours th{padding-right:12px}
+.hours td{text-align:right;font-weight:700}
+.hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.clist li:last-child{border-bottom:0}
+.clist .k{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:#cfe0d2}
+.clist a{font-weight:700;display:inline-block;padding:3px 0}
+address{font-style:normal}
+
+/* footer */
+footer{background:#1a1611;color:#e9e1d2;padding:28px 0;font-size:.92rem}
+footer p{margin:0 0 .6em}
+footer .concept{font-weight:700;color:#fdeecb}
+
+/* mobile sticky bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(250,246,239,.98);border-top:1px solid var(--line)}
+.mbar .btn{min-height:46px;padding:10px 12px;white-space:nowrap}
+
+@media (min-width:600px){
+  .grid{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr 1fr;gap:0 16px}
+  .actions{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr 1fr}
+}
+@media (min-width:860px){
+  body{padding-bottom:0}
+  .mbar{display:none}
+  :root{--header-h:68px}
+  h1{font-size:2.9rem}
+  h2{font-size:2rem}
+  section{padding:64px 0}
+  .nav{display:flex}
+  .hero{padding:56px 0 64px}
+  .hero .wrap{grid-template-columns:1.05fr 1fr;align-items:center;gap:40px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .quote-grid{grid-template-columns:1.25fr 1fr}
+  .preview{position:sticky;top:calc(var(--header-h) + 16px)}
+  form.quote,.preview{padding:24px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="concept-bar" role="note">Concept demo by Clever Build Studio, not the official website</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Wadi Al Shafa, back to top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <rect x="2" y="7" width="26" height="3.5" rx="1" fill="#8a5a2b"/>
+        <rect x="5" y="3" width="3" height="6" rx="1" fill="#c99a63"/>
+        <rect x="13.5" y="3" width="3" height="6" rx="1" fill="#c99a63"/>
+        <rect x="22" y="3" width="3" height="6" rx="1" fill="#c99a63"/>
+        <rect x="5" y="10.5" width="3" height="15" fill="#6b4420"/>
+        <rect x="22" y="10.5" width="3" height="15" fill="#6b4420"/>
+        <rect x="1" y="25" width="28" height="3" rx="1" fill="#1f4a33"/>
+      </svg>
+      <span>Wadi Al Shafa</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#quote">Request a quote</a>
+      <a href="#contact">Hours &amp; contact</a>
+    </nav>
+    <a class="btn small" href="#quote">Get a quote</a>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Wadi Al Shafa for Carpentry &amp; Flooring Contracting Est.</p>
+      <h1>Your Gateway to Timeless Garden Elegance</h1>
+      <p class="sub">Wooden pergolas, gazebos, fencing, decking and garden gates. Based in Al Murar, Deira, Dubai.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#quote">Request a quote</a>
+        <a class="btn ghost" href="#services">See services</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 480 340" role="img" aria-label="Abstract illustration of a wooden pergola standing on timber decking in a garden">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fbeed2"/>
+            <stop offset="1" stop-color="#e3eee0"/>
+          </linearGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#7a4d22"/>
+            <stop offset="1" stop-color="#a06a34"/>
+          </linearGradient>
+          <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c99a63"/>
+            <stop offset="1" stop-color="#a87740"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="340" fill="url(#sky)"/>
+        <circle cx="398" cy="62" r="30" fill="#f6cf7a"/>
+        <!-- hedge -->
+        <path d="M0 212 Q40 170 84 200 Q120 160 170 196 Q214 168 256 198 Q300 164 344 198 Q392 166 430 200 Q458 184 480 204 V262 H0Z" fill="#3f7a52"/>
+        <path d="M0 232 Q60 204 120 228 Q190 200 250 228 Q320 204 380 228 Q436 210 480 230 V262 H0Z" fill="#2c5f3f"/>
+        <!-- lawn -->
+        <rect y="252" width="480" height="88" fill="#6fa36a"/>
+        <!-- decking -->
+        <path d="M70 262 H410 L452 326 H28Z" fill="url(#deck)"/>
+        <g stroke="#7a4d22" stroke-width="1.6" opacity=".7">
+          <path d="M62 274 H418"/><path d="M54 287 H426"/><path d="M45 300 H435"/><path d="M36 313 H444"/>
+        </g>
+        <!-- back posts -->
+        <rect x="150" y="112" width="10" height="150" fill="#6b4420"/>
+        <rect x="320" y="112" width="10" height="150" fill="#6b4420"/>
+        <!-- slatted screen -->
+        <g fill="#b98850">
+          <rect x="164" y="150" width="152" height="7"/><rect x="164" y="166" width="152" height="7"/>
+          <rect x="164" y="182" width="152" height="7"/><rect x="164" y="198" width="152" height="7"/>
+          <rect x="164" y="214" width="152" height="7"/><rect x="164" y="230" width="152" height="7"/>
+        </g>
+        <!-- rafters -->
+        <g fill="#c99a63">
+          <rect x="96" y="80" width="9" height="34" rx="2"/><rect x="132" y="80" width="9" height="34" rx="2"/>
+          <rect x="168" y="80" width="9" height="34" rx="2"/><rect x="204" y="80" width="9" height="34" rx="2"/>
+          <rect x="240" y="80" width="9" height="34" rx="2"/><rect x="276" y="80" width="9" height="34" rx="2"/>
+          <rect x="312" y="80" width="9" height="34" rx="2"/><rect x="348" y="80" width="9" height="34" rx="2"/>
+          <rect x="384" y="80" width="9" height="34" rx="2"/>
+        </g>
+        <!-- beams -->
+        <rect x="70" y="96" width="340" height="16" rx="3" fill="url(#wood)"/>
+        <rect x="84" y="114" width="312" height="8" rx="2" fill="#6b4420"/>
+        <!-- front posts -->
+        <rect x="92" y="112" width="16" height="176" fill="url(#wood)"/>
+        <rect x="372" y="112" width="16" height="176" fill="url(#wood)"/>
+        <!-- planter boxes -->
+        <rect x="40" y="282" width="46" height="30" rx="2" fill="#7a4d22"/>
+        <path d="M44 282 Q50 252 63 268 Q72 246 82 282Z" fill="#2c5f3f"/>
+        <rect x="394" y="282" width="46" height="30" rx="2" fill="#7a4d22"/>
+        <path d="M398 282 Q408 250 418 268 Q428 248 436 282Z" fill="#2c5f3f"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="services" aria-labelledby="services-h">
+  <div class="wrap">
+    <h2 id="services-h">Services</h2>
+    <p class="lead">Timber work for gardens, terraces and outdoor areas.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="4" y="14" width="18" height="8" rx="1.5" fill="#8a5a2b"/><path d="M7 14 Q9 4 13 10 Q17 3 19 14Z" fill="#1f4a33"/></svg></div>
+        <h3>Garden Wooden Decor</h3>
+        <p>Decorative timber features for gardens and outdoor spaces.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="6" width="22" height="3" fill="#8a5a2b"/><rect x="5" y="3" width="2.5" height="5" fill="#1f4a33"/><rect x="11.7" y="3" width="2.5" height="5" fill="#1f4a33"/><rect x="18.5" y="3" width="2.5" height="5" fill="#1f4a33"/><rect x="5" y="9" width="2.5" height="14" fill="#8a5a2b"/><rect x="18.5" y="9" width="2.5" height="14" fill="#8a5a2b"/></svg></div>
+        <h3>Wooden Pergola</h3>
+        <p>A shaded timber structure for gardens and terraces.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 2 L24 11 H2Z" fill="#1f4a33"/><rect x="5" y="11" width="2.5" height="12" fill="#8a5a2b"/><rect x="18.5" y="11" width="2.5" height="12" fill="#8a5a2b"/><rect x="5" y="18" width="16" height="2.5" fill="#8a5a2b"/></svg></div>
+        <h3>Wooden Gazebo</h3>
+        <p>A roofed, free-standing timber shelter for outdoor seating.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><g fill="#8a5a2b"><path d="M3 8 L5.5 5 L8 8 V23 H3Z"/><path d="M10.5 8 L13 5 L15.5 8 V23 H10.5Z"/><path d="M18 8 L20.5 5 L23 8 V23 H18Z"/></g><rect x="2" y="12" width="22" height="2" fill="#1f4a33"/><rect x="2" y="18" width="22" height="2" fill="#1f4a33"/></svg></div>
+        <h3>Wooden Fencing</h3>
+        <p>Timber panels or slats that mark a boundary or add privacy.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><g fill="#8a5a2b"><rect x="2" y="5" width="22" height="3.4" rx="1"/><rect x="2" y="11.3" width="22" height="3.4" rx="1"/><rect x="2" y="17.6" width="22" height="3.4" rx="1"/></g><g fill="#1f4a33"><circle cx="6" cy="6.7" r="1"/><circle cx="20" cy="13" r="1"/><circle cx="6" cy="19.3" r="1"/></g></svg></div>
+        <h3>Wooden Decking</h3>
+        <p>An outdoor timber floor for gardens, terraces and patios.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M4 23 V10 Q13 1 22 10 V23Z" fill="#8a5a2b"/><rect x="12.2" y="6" width="1.6" height="17" fill="#e3eee5"/><circle cx="10" cy="15" r="1.2" fill="#1f4a33"/><circle cx="16" cy="15" r="1.2" fill="#1f4a33"/></svg></div>
+        <h3>Garden Gates</h3>
+        <p>Timber gates for garden and side entrances.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery" aria-labelledby="gallery-h">
+  <div class="wrap">
+    <h2 id="gallery-h">Gallery</h2>
+    <p class="lead">Placeholder layout, grouped by type of work. No real project photos are shown in this demo.</p>
+    <div class="grid">
+      <article class="card"><h3>Wooden Room</h3><div class="ph">Project photos: your own work goes here</div></article>
+      <article class="card"><h3>Wooden Pump Room</h3><div class="ph">Project photos: your own work goes here</div></article>
+      <article class="card"><h3>Wooden Cladding</h3><div class="ph">Project photos: your own work goes here</div></article>
+      <article class="card"><h3>Wooden Planter Box</h3><div class="ph">Project photos: your own work goes here</div></article>
+      <article class="card"><h3>Wooden Flooring/Decking</h3><div class="ph">Project photos: your own work goes here</div></article>
+      <article class="card"><h3>Wooden Cylinder Box &amp; BBQ Door</h3><div class="ph">Project photos: your own work goes here</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="quote" aria-labelledby="quote-h">
+  <div class="wrap">
+    <h2 id="quote-h">Request a quote</h2>
+    <p class="lead">Tell us what you need. This page prepares an email for you to send from your own email app. You can attach photos of your garden to the email before sending.</p>
+
+    <div class="quote-grid">
+      <form class="quote" id="quote-form" novalidate>
+        <fieldset id="fs-items" aria-describedby="err-items">
+          <legend>What do you need? <span class="req" aria-hidden="true">*</span> <span class="opt">(choose one or more)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="item" value="Garden Wooden Decor"><span>Garden Wooden Decor</span></label>
+            <label class="chip"><input type="checkbox" name="item" value="Wooden Pergola"><span>Wooden Pergola</span></label>
+            <label class="chip"><input type="checkbox" name="item" value="Wooden Gazebo"><span>Wooden Gazebo</span></label>
+            <label class="chip"><input type="checkbox" name="item" value="Wooden Fencing"><span>Wooden Fencing</span></label>
+            <label class="chip"><input type="checkbox" name="item" value="Wooden Decking"><span>Wooden Decking</span></label>
+            <label class="chip"><input type="checkbox" name="item" value="Garden Gates"><span>Garden Gates</span></label>
+            <label class="chip"><input type="checkbox" name="item" value="Wooden Room"><span>Wooden Room</span></label>
+            <label class="chip"><input type="checkbox" name="item" value="Wooden Pump Room"><span>Wooden Pump Room</span></label>
+            <label class="chip"><input type="checkbox" name="item" value="Wooden Cladding"><span>Wooden Cladding</span></label>
+            <label class="chip"><input type="checkbox" name="item" value="Wooden Planter Box"><span>Wooden Planter Box</span></label>
+            <label class="chip"><input type="checkbox" name="item" value="BBQ Door"><span>BBQ Door</span></label>
+          </div>
+          <p class="err" id="err-items" role="alert" hidden>Please choose at least one item.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Property type <span class="opt">(optional)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="property" value="Villa"><span>Villa</span></label>
+            <label class="chip"><input type="radio" name="property" value="Apartment terrace"><span>Apartment terrace</span></label>
+            <label class="chip"><input type="radio" name="property" value="Commercial"><span>Commercial</span></label>
+          </div>
+        </fieldset>
+
+        <div class="two">
+          <div class="field">
+            <label class="label" for="f-area">Area or community in the UAE <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-area" name="area" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="err-area">
+            <p class="err" id="err-area" role="alert" hidden>Please enter your area or community.</p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-size">Approximate size <span class="opt">(optional)</span></label>
+            <input id="f-size" name="size" type="text" maxlength="60" placeholder="e.g. 4 m x 3 m">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="f-note">Short note <span class="opt">(optional)</span></label>
+          <textarea id="f-note" name="note" maxlength="500" rows="3"></textarea>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label class="label" for="f-name">Your name <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="err-name">
+            <p class="err" id="err-name" role="alert" hidden>Please enter your name.</p>
+          </div>
+          <div class="field">
+            <label class="label" for="f-phone">Your phone <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required aria-describedby="err-phone">
+            <p class="err" id="err-phone" role="alert" hidden>Please enter a phone number we can call.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Send request by email</button>
+          <a class="btn ghost" href="tel:+971555188738">Call now</a>
+        </div>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="note">Fields marked * are required. Nothing you type is stored or sent by this page. The button only opens your own email app with the message ready; you can attach garden photos there before you press send.</p>
+        <noscript><p class="note">This form needs JavaScript. You can also email <a href="mailto:wadialshafacontracting@gmail.com">wadialshafacontracting@gmail.com</a> directly.</p></noscript>
+      </form>
+
+      <aside class="preview" aria-labelledby="preview-h">
+        <h3 id="preview-h">Message preview</h3>
+        <dl>
+          <dt>To</dt><dd>wadialshafacontracting@gmail.com</dd>
+          <dt>Subject</dt><dd id="pv-subject">Quote request: (choose items)</dd>
+        </dl>
+        <pre id="pv-body"></pre>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Hours &amp; contact</h2>
+    <div class="contact-grid">
+      <div class="panel">
+        <h3>Opening hours</h3>
+        <table class="hours">
+          <tbody>
+            <tr><th scope="row">Monday to Saturday</th><td>8:00 AM – 6:00 PM</td></tr>
+            <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Get in touch</h3>
+        <ul class="clist">
+          <li><span class="k">Phone</span><a href="tel:+971555188738">+971 55 518 8738</a></li>
+          <li><span class="k">Phone</span><a href="tel:+971555188758">+971 55 518 8758</a></li>
+          <li><span class="k">Email</span><a href="mailto:wadialshafacontracting@gmail.com">wadialshafacontracting@gmail.com</a></li>
+          <li><span class="k">Address</span><address>Al Murar, Deira, Dubai, United Arab Emirates</address></li>
+          <li><span class="k">Social</span>
+            <a href="https://www.instagram.com/wadialshafa/" rel="noopener noreferrer">Instagram</a>
+            &nbsp;·&nbsp;
+            <a href="https://www.facebook.com/profile.php?id=61550264818984" rel="noopener noreferrer">Facebook</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Wadi Al Shafa for Carpentry &amp; Flooring Contracting Est.</strong></p>
+    <p>Al Murar, Deira, Dubai, United Arab Emirates</p>
+    <p class="concept">Concept demo by Clever Build Studio, not the official website</p>
+    <p>Illustrations are abstract drawings. Gallery photos are placeholders.</p>
+  </div>
+</footer>
+
+<div class="mbar" role="navigation" aria-label="Quick actions">
+  <a class="btn" href="#quote">Get a quote</a>
+  <a class="btn ghost" href="tel:+971555188738">Call</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('quote-form');
+  if (!form) { return; }
+
+  var EMAIL = 'wadialshafacontracting@gmail.com';
+  var pvSubject = document.getElementById('pv-subject');
+  var pvBody = document.getElementById('pv-body');
+  var statusEl = document.getElementById('form-status');
+  var fsItems = document.getElementById('fs-items');
+
+  function oneLine(id) {
+    return document.getElementById(id).value.replace(/\s+/g, ' ').trim();
+  }
+  function getItems() {
+    var boxes = form.querySelectorAll('input[name="item"]:checked');
+    var out = [];
+    for (var i = 0; i < boxes.length; i++) { out.push(boxes[i].value); }
+    return out;
+  }
+  function getProperty() {
+    var r = form.querySelector('input[name="property"]:checked');
+    return r ? r.value : '';
+  }
+  function read() {
+    return {
+      items: getItems(),
+      property: getProperty(),
+      area: oneLine('f-area'),
+      size: oneLine('f-size'),
+      note: document.getElementById('f-note').value.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim(),
+      name: oneLine('f-name'),
+      phone: oneLine('f-phone')
+    };
+  }
+
+  // preview = true shows "(not filled in yet)" for empty required fields
+  function compose(d, preview) {
+    var blank = preview ? '(not filled in yet)' : '';
+    var subject = 'Quote request: ' + (d.items.length ? d.items.join(', ') : (preview ? '(choose items)' : ''));
+    var lines = ['Hello Wadi Al Shafa,', '', 'I would like a quote for:'];
+    if (d.items.length) {
+      for (var i = 0; i < d.items.length; i++) { lines.push('- ' + d.items[i]); }
+    } else {
+      lines.push('- ' + blank);
+    }
+    lines.push('');
+    if (d.property) { lines.push('Property type: ' + d.property); }
+    lines.push('Area / community: ' + (d.area || blank));
+    if (d.size) { lines.push('Approximate size: ' + d.size); }
+    if (d.note) { lines.push('', 'Note:', d.note); }
+    lines.push('', 'Name: ' + (d.name || blank), 'Phone: ' + (d.phone || blank));
+    lines.push('', 'I can attach photos of the space to this email.');
+    return { subject: subject, body: lines.join('\n') };
+  }
+
+  function updatePreview() {
+    var m = compose(read(), true);
+    pvSubject.textContent = m.subject;
+    pvBody.textContent = m.body;
+  }
+
+  function setError(key, show) {
+    var err = document.getElementById('err-' + key);
+    if (err) { err.hidden = !show; }
+    var input = document.getElementById('f-' + key);
+    if (input) {
+      if (show) { input.setAttribute('aria-invalid', 'true'); }
+      else { input.removeAttribute('aria-invalid'); }
+    }
+  }
+  function clearStatus() {
+    statusEl.textContent = '';
+    statusEl.className = 'status';
+  }
+
+  function validate(d) {
+    var bad = [];
+    if (!d.items.length) { bad.push('items'); }
+    if (!d.area) { bad.push('area'); }
+    if (!d.name) { bad.push('name'); }
+    if (d.phone.replace(/\D/g, '').length < 7) { bad.push('phone'); }
+    var keys = ['items', 'area', 'name', 'phone'];
+    for (var i = 0; i < keys.length; i++) { setError(keys[i], bad.indexOf(keys[i]) !== -1); }
+    return bad;
+  }
+
+  form.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.id && t.id.indexOf('f-') === 0) { setError(t.id.slice(2), false); }
+    clearStatus();
+    updatePreview();
+  });
+  form.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.name === 'item' && getItems().length) { setError('items', false); }
+    clearStatus();
+    updatePreview();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = read();
+    var bad = validate(d);
+    if (bad.length) {
+      statusEl.className = 'status bad';
+      statusEl.textContent = 'Please complete the marked fields above.';
+      var first = bad[0] === 'items'
+        ? fsItems.querySelector('input[name="item"]')
+        : document.getElementById('f-' + bad[0]);
+      if (first) { first.focus(); }
+      return;
+    }
+    var m = compose(d, false);
+    var href = 'mailto:' + EMAIL +
+      '?subject=' + encodeURIComponent(m.subject) +
+      '&body=' + encodeURIComponent(m.body.replace(/\n/g, '\r\n'));
+    statusEl.className = 'status';
+    statusEl.textContent = 'Your email app should open with the message ready. Attach your garden photos there, then press send.';
+    window.location.href = href;
+  });
+
+  updatePreview();
+}());
+</script>
+</body>
+</html>
